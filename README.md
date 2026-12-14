@@ -28,7 +28,7 @@ Measured on the S61S: about 160 W while running, and 0.0–0.3 W with the bucket
 | `name` | `Dehumidifier` | accessory name |
 | `pairingCode` | – | 11-digit Matter code from Apple Home, only needed for the first start |
 | `thresholdWatts` | `1` | below this counts as "not running" |
-| `durationMinutes` | `30` | how long power must stay low before "full" |
+| `durationMinutes` | `5` | how long power must stay low before "full" |
 | `debounceSeconds` | `60` | how long power must stay high to cancel a low-power period or clear "full" |
 | `debug` | `false` | logs every reading |
 

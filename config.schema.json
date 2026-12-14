@@ -28,7 +28,7 @@
       "durationMinutes": {
         "title": "Low-power duration (minutes)",
         "type": "number",
-        "default": 30,
+        "default": 5,
         "minimum": 1,
         "description": "How long power must stay below the threshold before the bucket counts as full."
       },

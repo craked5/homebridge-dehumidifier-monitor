@@ -14,7 +14,7 @@ export function parseConfig(raw: PlatformConfig): MonitorConfig {
         name: stringOption(raw, "name") ?? "Dehumidifier",
         pairingCode: pairingCodeOption(raw),
         thresholdWatts: numberOption(raw, "thresholdWatts", 1),
-        durationMinutes: numberOption(raw, "durationMinutes", 30),
+        durationMinutes: numberOption(raw, "durationMinutes", 5),
         debounceSeconds: numberOption(raw, "debounceSeconds", 60),
         debug: booleanOption(raw, "debug", false),
     };
