@@ -1,0 +1,39 @@
+{
+  "name": "homebridge-dehumidifier-monitor",
+  "displayName": "Dehumidifier Monitor",
+  "version": "0.1.0",
+  "description": "Homebridge plugin: leak-sensor alert when a dehumidifier's bucket is full, based on Matter smart-plug power readings",
+  "private": true,
+  "keywords": [
+    "homebridge-plugin",
+    "matter",
+    "dehumidifier"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "config.schema.json"
+  ],
+  "engines": {
+    "homebridge": "^1.11.1",
+    "node": ">=20.19.0 <21.0.0 || >=22.13.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "probe": "node scripts/probe.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@matter/main": "~0.18.2",
+    "@matter/nodejs": "~0.18.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "homebridge": "^1.11.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

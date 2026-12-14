@@ -1,0 +1,64 @@
+{
+  "pluginAlias": "DehumidifierMonitor",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Alerts via a HomeKit Leak Sensor when the dehumidifier's bucket is full, based on its Matter smart plug's power draw.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Accessory name",
+        "type": "string",
+        "default": "Dehumidifier",
+        "required": true
+      },
+      "pairingCode": {
+        "title": "Matter pairing code",
+        "type": "string",
+        "description": "Only needed for the first start. In Apple Home: plug → Settings → Turn On Pairing Mode, then copy the 11-digit code. Codes expire after a few minutes. Remove it once the log says the plug is commissioned.",
+        "pattern": "^[0-9 -]*$"
+      },
+      "thresholdWatts": {
+        "title": "Threshold (W)",
+        "type": "number",
+        "default": 1,
+        "minimum": 0.1,
+        "description": "Power below this counts as not running."
+      },
+      "durationMinutes": {
+        "title": "Low-power duration (minutes)",
+        "type": "number",
+        "default": 30,
+        "minimum": 1,
+        "description": "How long power must stay below the threshold before the bucket counts as full."
+      },
+      "debounceSeconds": {
+        "title": "Debounce (seconds)",
+        "type": "number",
+        "default": 60,
+        "minimum": 1,
+        "description": "How long power must stay above the threshold to cancel a low-power period or clear the alert. Stops brief spikes from resetting anything."
+      },
+      "debug": {
+        "title": "Log every reading",
+        "type": "boolean",
+        "default": false
+      }
+    }
+  },
+  "layout": [
+    "name",
+    "pairingCode",
+    {
+      "type": "fieldset",
+      "title": "Detection",
+      "items": ["thresholdWatts", "durationMinutes"]
+    },
+    {
+      "type": "fieldset",
+      "title": "Advanced",
+      "expandable": true,
+      "items": ["debounceSeconds", "debug"]
+    }
+  ]
+}
