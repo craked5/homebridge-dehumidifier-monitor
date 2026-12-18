@@ -1,10 +1,14 @@
 {
   "name": "homebridge-dehumidifier-monitor",
   "displayName": "Dehumidifier Monitor",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Homebridge plugin: leak-sensor alert when a dehumidifier's bucket is full, based on Matter smart-plug power readings",
   "author": "Nuno Silva",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/craked5/homebridge-dehumidifier-monitor.git"
+  },
   "keywords": [
     "homebridge-plugin",
     "matter",
